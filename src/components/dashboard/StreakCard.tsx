@@ -10,55 +10,67 @@ export default function StreakCard() {
 
   return (
     <div
-      className="relative rounded-2xl p-6 overflow-hidden"
+      className="relative overflow-hidden"
       style={{
         background: 'var(--surface)',
         border: '1px solid var(--border)',
+        borderRadius: 'var(--radius-card)',
+        boxShadow: 'var(--shadow-card)',
+        padding: '1.75rem 2rem',
       }}
     >
       {/* Ambient glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at 20% 50%, var(--accent-glow) 0%, transparent 65%)',
+          background: 'radial-gradient(ellipse at 15% 50%, var(--accent-glow) 0%, transparent 60%)',
         }}
       />
 
-      <div className="relative">
-        <div className="flex items-center gap-2 mb-4">
-          <span style={{ color: 'var(--accent)', fontSize: '1.1rem' }}>🔥</span>
-          <span className="section-label" style={{ marginBottom: 0 }}>Current Streak</span>
-        </div>
+      {/* Corner decoration */}
+      <svg
+        aria-hidden="true"
+        style={{ position: 'absolute', top: 0, right: 0, opacity: 0.07, pointerEvents: 'none' }}
+        width="120" height="120" viewBox="0 0 120 120"
+      >
+        <circle cx="120" cy="0" r="80" fill="var(--accent)" />
+      </svg>
 
-        <div
-          className="font-display leading-none mb-2"
-          style={{
-            fontSize: 'clamp(4rem, 8vw, 5.5rem)',
-            fontWeight: 700,
-            color: current > 0 ? 'var(--accent)' : 'var(--text-3)',
-            fontVariantNumeric: 'tabular-nums',
-          }}
-        >
-          {current}
-        </div>
-
-        <div style={{ color: 'var(--text-2)', fontSize: '0.85rem' }}>
-          {current === 1 ? 'day in a row' : 'days in a row'}
-        </div>
-
-        {longest > 0 && (
+      {/* Horizontal layout */}
+      <div className="relative flex items-center gap-8">
+        {/* Left: big number */}
+        <div className="flex items-end gap-3">
           <div
-            className="mt-4 pt-4 flex items-center gap-2"
-            style={{ borderTop: '1px solid var(--border)' }}
+            className="font-display leading-none"
+            style={{
+              fontSize: '7rem',
+              fontWeight: 700,
+              color: current > 0 ? 'var(--accent)' : 'var(--text-3)',
+              fontVariantNumeric: 'tabular-nums',
+              lineHeight: 0.85,
+            }}
           >
-            <span style={{ color: 'var(--text-3)', fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}>
-              Best
-            </span>
-            <span style={{ color: 'var(--text-2)', fontSize: '0.85rem', fontWeight: 500 }}>
-              {longest} days
-            </span>
+            {current}
           </div>
-        )}
+          <div style={{ paddingBottom: '0.5rem' }}>
+            <div style={{ color: 'var(--text-2)', fontSize: '1rem', fontWeight: 500 }}>days</div>
+            <div style={{ fontSize: '1.5rem', lineHeight: 1 }}>🔥</div>
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div style={{ width: '1px', height: '80px', backgroundColor: 'var(--border)', flexShrink: 0 }} />
+
+        {/* Right: labels */}
+        <div>
+          <div className="section-label" style={{ marginBottom: '0.5rem' }}>Current Streak</div>
+          {longest > 0 && (
+            <div style={{ color: 'var(--text-2)', fontSize: '0.9rem', marginTop: '0.5rem' }}>
+              <span style={{ color: 'var(--text-3)', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Best </span>
+              <span style={{ fontWeight: 600 }}>{longest} days</span>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )

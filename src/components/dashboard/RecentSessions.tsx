@@ -14,7 +14,7 @@ export default function RecentSessions() {
     return (
       <div
         className="rounded-2xl p-8 text-center"
-        style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+        style={{ background: 'var(--surface)', border: '1px solid var(--border)', boxShadow: 'var(--shadow-card)' }}
       >
         <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>🎵</div>
         <p style={{ color: 'var(--text-2)', fontSize: '0.9rem' }}>No sessions yet.</p>
@@ -30,9 +30,19 @@ export default function RecentSessions() {
   }
 
   return (
-    <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
+    <div
+      className="overflow-hidden"
+      style={{
+        background: 'var(--surface)',
+        border: '1px solid var(--border)',
+        borderRadius: 'var(--radius-card)',
+        boxShadow: 'var(--shadow-card)',
+      }}
+    >
       <div className="flex justify-between items-center px-6 py-4" style={{ borderBottom: '1px solid var(--border)' }}>
-        <span style={{ fontWeight: 600, color: 'var(--text)', fontSize: '0.9rem' }}>Recent Sessions</span>
+        <span className="font-display" style={{ fontWeight: 600, color: 'var(--text)', fontSize: '1rem' }}>
+          Recent Sessions
+        </span>
         <Link
           to="/history"
           style={{ color: 'var(--accent)', fontSize: '0.8rem', fontWeight: 500 }}
@@ -44,18 +54,32 @@ export default function RecentSessions() {
       <div>
         {recent.map((s, i) => {
           const sessionTags = tags.filter(t => s.focusTags.includes(t.id))
+          const accentColor = sessionTags[0]?.color ?? 'var(--accent)'
           return (
             <Link
               key={s.id}
               to={`/log/${s.id}`}
-              className="flex items-center justify-between px-6 py-4 transition-colors"
+              className="flex items-center justify-between py-4 pr-6 transition-colors"
               style={{
                 borderBottom: i < recent.length - 1 ? '1px solid var(--border)' : 'none',
+                paddingLeft: '0',
               }}
               onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'var(--surface-2)')}
               onMouseLeave={e => (e.currentTarget.style.backgroundColor = '')}
             >
-              <div className="min-w-0">
+              {/* Left accent bar */}
+              <div
+                style={{
+                  width: '3px',
+                  alignSelf: 'stretch',
+                  backgroundColor: accentColor,
+                  borderRadius: '0 2px 2px 0',
+                  marginRight: '1.25rem',
+                  flexShrink: 0,
+                }}
+              />
+
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span style={{ fontSize: '0.85rem', fontWeight: 500, color: 'var(--text)' }}>
                     {format(parseISO(s.date), 'MMM d, yyyy')}
@@ -86,7 +110,21 @@ export default function RecentSessions() {
                   </div>
                 )}
               </div>
-              <div style={{ color: 'var(--text-2)', fontSize: '0.85rem', fontWeight: 600, fontVariantNumeric: 'tabular-nums', marginLeft: '1rem', flexShrink: 0 }}>
+
+              {/* Duration pill */}
+              <div
+                style={{
+                  backgroundColor: 'var(--accent-dim)',
+                  color: 'var(--accent)',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  fontVariantNumeric: 'tabular-nums',
+                  padding: '0.2rem 0.6rem',
+                  borderRadius: '999px',
+                  marginLeft: '1rem',
+                  flexShrink: 0,
+                }}
+              >
                 {s.durationMinutes} min
               </div>
             </Link>

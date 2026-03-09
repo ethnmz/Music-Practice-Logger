@@ -23,6 +23,12 @@
   --text-2: #7a6a58;
   --text-3: #a89880;
   --sidebar-bg: #f5f0e8;
+
+  /* Shadow system */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 6px 20px rgba(0,0,0,0.06);
+  --shadow-elevated: 0 4px 8px rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.10);
+  --radius-card: 20px;
 }
 
 .dark {
@@ -36,6 +42,9 @@
   --text-2: #9a8b78;
   --text-3: #5e5044;
   --sidebar-bg: #100e0b;
+
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.3), 0 6px 20px rgba(0,0,0,0.25);
+  --shadow-elevated: 0 4px 12px rgba(0,0,0,0.4), 0 20px 40px rgba(0,0,0,0.35);
 }
 
 /* ─── Base ───────────────────────────────────────────────── */
@@ -152,10 +161,21 @@
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .card:hover {
   border-color: var(--border-strong);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes slideUpFade {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
 }

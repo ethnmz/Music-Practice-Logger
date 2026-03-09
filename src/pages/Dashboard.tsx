@@ -3,24 +3,32 @@ import StreakCard from '../components/dashboard/StreakCard'
 import WeeklyGoalBar from '../components/dashboard/WeeklyGoalBar'
 import ActivityHeatmap from '../components/dashboard/ActivityHeatmap'
 import RecentSessions from '../components/dashboard/RecentSessions'
-import { useSettingsStore } from '../stores/settingsStore'
+
+function getGreeting() {
+  const hour = new Date().getHours()
+  if (hour < 12) return 'Good morning'
+  if (hour < 17) return 'Good afternoon'
+  return 'Good evening'
+}
+
+function getFormattedDate() {
+  return new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })
+}
 
 export default function Dashboard() {
-  const { settings } = useSettingsStore()
-
   return (
     <div className="max-w-3xl mx-auto px-6 py-8">
-      {/* Header */}
+      {/* Greeting header */}
       <div className="flex justify-between items-start mb-8">
         <div>
           <h1
             className="font-display"
             style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1.1 }}
           >
-            {settings.displayName}
+            {getGreeting()}
           </h1>
-          <p style={{ color: 'var(--text-3)', fontSize: '0.85rem', marginTop: '0.25rem' }}>
-            {settings.instrumentName}
+          <p style={{ color: 'var(--text-3)', fontSize: '0.85rem', marginTop: '0.3rem' }}>
+            {getFormattedDate()}
           </p>
         </div>
         <Link
@@ -42,9 +50,13 @@ export default function Dashboard() {
         </Link>
       </div>
 
-      {/* Stats row */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      {/* Hero streak card — full width */}
+      <div className="mb-4">
         <StreakCard />
+      </div>
+
+      {/* Weekly goal — full width */}
+      <div className="mb-4">
         <WeeklyGoalBar />
       </div>
 

@@ -22,22 +22,22 @@ export default function EnergyRating({ value, onChange }: EnergyRatingProps) {
             type="button"
             onClick={() => onChange(r.value)}
             title={r.label}
-            className="flex flex-col items-center gap-1.5 flex-1 py-3 rounded-xl transition-all"
+            className="flex flex-col items-center gap-1.5 flex-1 rounded-xl transition-all"
             style={{
-              background: active ? 'var(--accent-dim)' : 'var(--surface-2)',
-              border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`,
-              opacity: active ? 1 : 0.6,
+              padding: '0.75rem 0.5rem',
+              background: active ? 'var(--accent)' : 'var(--surface-2)',
+              border: `1px solid ${active ? 'var(--accent)' : 'var(--border-strong)'}`,
               transform: active ? 'scale(1.04)' : 'scale(1)',
             }}
           >
-            <span style={{ fontSize: '1.4rem' }}>{r.emoji}</span>
+            <span style={{ fontSize: '1.4rem', opacity: active ? 1 : 0.7 }}>{r.emoji}</span>
             <span
               style={{
                 fontSize: '0.6rem',
                 fontWeight: 600,
                 letterSpacing: '0.05em',
                 textTransform: 'uppercase',
-                color: active ? 'var(--accent)' : 'var(--text-3)',
+                color: active ? '#fff' : 'var(--text-3)',
               }}
             >
               {r.label}

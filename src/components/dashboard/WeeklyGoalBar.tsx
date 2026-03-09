@@ -12,38 +12,36 @@ export default function WeeklyGoalBar() {
   const goalHrs = settings.weeklyGoalHours
 
   return (
-    <div className="rounded-2xl p-6" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
-      <div className="flex justify-between items-start mb-5">
-        <div>
-          <div className="section-label">Weekly Goal</div>
-          <div
-            className="font-display"
-            style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1 }}
-          >
-            {hrs}
-            <span style={{ fontSize: '1rem', fontWeight: 400, color: 'var(--text-2)', marginLeft: '0.3rem' }}>
-              / {goalHrs} hrs
-            </span>
-          </div>
-        </div>
+    <div
+      style={{
+        background: 'var(--surface)',
+        border: '1px solid var(--border)',
+        borderRadius: 'var(--radius-card)',
+        boxShadow: 'var(--shadow-card)',
+        padding: '1.25rem 1.5rem',
+      }}
+    >
+      <div className="flex justify-between items-center mb-3">
+        <div className="section-label" style={{ marginBottom: 0 }}>Weekly Goal</div>
+        {/* Rounded label */}
         <div
           style={{
             fontSize: '0.8rem',
             fontWeight: 600,
-            color: pct >= 100 ? 'var(--accent)' : 'var(--text-3)',
+            color: pct >= 100 ? 'var(--accent)' : 'var(--text-2)',
             background: pct >= 100 ? 'var(--accent-dim)' : 'var(--surface-2)',
-            padding: '0.25rem 0.6rem',
+            padding: '0.2rem 0.65rem',
             borderRadius: '999px',
           }}
         >
-          {pct}%
+          {hrs} of {goalHrs} hrs this week
         </div>
       </div>
 
       {/* Track */}
       <div
         style={{
-          height: '6px',
+          height: '12px',
           borderRadius: '999px',
           background: 'var(--surface-2)',
           overflow: 'hidden',
@@ -55,7 +53,7 @@ export default function WeeklyGoalBar() {
             width: `${pct}%`,
             borderRadius: '999px',
             backgroundColor: 'var(--accent)',
-            transition: 'width 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+            transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
             boxShadow: pct > 0 ? '0 0 8px var(--accent-glow)' : 'none',
           }}
         />

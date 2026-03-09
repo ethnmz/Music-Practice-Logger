@@ -54,10 +54,11 @@ const NAV_ITEMS = [
 
 export default function Sidebar() {
   const { settings } = useSettingsStore()
+  const initials = settings.displayName?.charAt(0)?.toUpperCase() ?? '?'
 
   return (
     <aside
-      className="hidden md:flex flex-col w-56 min-h-screen shrink-0"
+      className="hidden md:flex flex-col w-64 min-h-screen shrink-0"
       style={{
         backgroundColor: 'var(--sidebar-bg)',
         borderRight: '1px solid var(--border)',
@@ -65,19 +66,37 @@ export default function Sidebar() {
     >
       {/* Logo area */}
       <div className="px-5 pt-7 pb-6">
-        <div className="flex items-center gap-2 mb-0.5">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" style={{ color: 'var(--accent)', flexShrink: 0 }}>
-            <path d="M9 18V5l12-2v13"/>
-            <circle cx="6" cy="18" r="3"/>
-            <circle cx="18" cy="16" r="3"/>
-          </svg>
-          <h1 className="font-display text-lg font-semibold truncate" style={{ color: 'var(--text)' }}>
-            {settings.displayName}
+        <div className="flex items-center gap-2.5 mb-3">
+          <div
+            style={{
+              width: '36px',
+              height: '36px',
+              borderRadius: '10px',
+              backgroundColor: 'var(--accent-dim)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+            }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" style={{ color: 'var(--accent)' }}>
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+          </div>
+          <h1 className="font-display text-lg font-semibold" style={{ color: 'var(--text)' }}>
+            MusicLog
           </h1>
         </div>
-        <p className="text-xs truncate pl-6" style={{ color: 'var(--text-3)' }}>
-          {settings.instrumentName}
-        </p>
+        <div style={{ paddingLeft: '0.25rem' }}>
+          <div style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--text)', lineHeight: 1.3 }}>
+            {settings.displayName}
+          </div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-3)', marginTop: '0.1rem' }}>
+            {settings.instrumentName}
+          </div>
+        </div>
       </div>
 
       {/* Nav */}
@@ -90,12 +109,10 @@ export default function Sidebar() {
             style={({ isActive }) => isActive ? {
               color: 'var(--accent)',
               backgroundColor: 'var(--accent-dim)',
-              borderLeft: '2px solid var(--accent)',
             } : {
               color: 'var(--text-2)',
-              borderLeft: '2px solid transparent',
             }}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
           >
             <Icon />
             {label}
@@ -103,19 +120,31 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      {/* Staff lines decoration */}
+      {/* User avatar */}
       <div className="px-5 py-6 mt-auto">
-        {[0, 1, 2, 3, 4].map(i => (
+        <div className="flex items-center gap-3">
           <div
-            key={i}
-            className="mb-1.5 last:mb-0"
             style={{
-              height: '1px',
-              backgroundColor: 'var(--border-strong)',
-              opacity: 0.3 + i * 0.14,
+              width: '32px',
+              height: '32px',
+              borderRadius: '50%',
+              backgroundColor: 'var(--accent-dim)',
+              border: '2px solid var(--accent)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              color: 'var(--accent)',
+              flexShrink: 0,
             }}
-          />
-        ))}
+          >
+            {initials}
+          </div>
+          <div style={{ fontSize: '0.8rem', color: 'var(--text-2)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {settings.displayName}
+          </div>
+        </div>
       </div>
     </aside>
   )
