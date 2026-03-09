@@ -53,11 +53,13 @@ export default function TimerWidget({ onDurationChange }: TimerWidgetProps) {
 
       {/* Time display */}
       <div
-        className="relative font-mono tabular-nums"
+        className="relative"
         style={{
           fontSize: 'clamp(3.5rem, 12vw, 5rem)',
-          fontWeight: 500,
-          letterSpacing: '-0.02em',
+          fontWeight: 700,
+          letterSpacing: '-0.03em',
+          fontVariantNumeric: 'tabular-nums',
+          fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
           color: running ? 'var(--accent)' : 'var(--text)',
           transition: 'color 0.4s ease',
           textShadow: running ? '0 0 32px var(--accent-glow)' : 'none',
@@ -71,7 +73,7 @@ export default function TimerWidget({ onDurationChange }: TimerWidgetProps) {
         <button
           type="button"
           onClick={() => setRunning(r => !r)}
-          className="font-medium text-sm transition-all"
+          className="interactive font-medium text-sm"
           style={{
             backgroundColor: running ? 'var(--surface-2)' : 'var(--accent)',
             color: running ? 'var(--text)' : '#fff',
@@ -86,7 +88,7 @@ export default function TimerWidget({ onDurationChange }: TimerWidgetProps) {
         <button
           type="button"
           onClick={reset}
-          className="font-medium text-sm transition-colors"
+          className="interactive font-medium text-sm"
           style={{
             color: 'var(--text-2)',
             backgroundColor: 'var(--surface-2)',

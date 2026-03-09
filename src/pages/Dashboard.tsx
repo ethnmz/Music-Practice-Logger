@@ -22,8 +22,7 @@ export default function Dashboard() {
       <div className="flex justify-between items-start mb-8">
         <div>
           <h1
-            className="font-display"
-            style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1.1 }}
+            style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1.1, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
           >
             {getGreeting()}
           </h1>
@@ -33,9 +32,9 @@ export default function Dashboard() {
         </div>
         <Link
           to="/log"
-          className="flex items-center gap-2 font-medium text-sm transition-opacity hover:opacity-80"
+          className="interactive flex items-center gap-2 font-medium text-sm"
           style={{
-            backgroundColor: 'var(--accent)',
+            background: 'linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%)',
             color: '#fff',
             padding: '0.6rem 1.1rem',
             borderRadius: '10px',
@@ -51,22 +50,24 @@ export default function Dashboard() {
       </div>
 
       {/* Hero streak card — full width */}
-      <div className="mb-4">
+      <div className="stagger-1 mb-4">
         <StreakCard />
       </div>
 
       {/* Weekly goal — full width */}
-      <div className="mb-4">
+      <div className="stagger-2 mb-4">
         <WeeklyGoalBar />
       </div>
 
       {/* Heatmap */}
-      <div className="mb-4">
+      <div className="stagger-3 mb-4">
         <ActivityHeatmap />
       </div>
 
       {/* Recent */}
-      <RecentSessions />
+      <div className="stagger-4">
+        <RecentSessions />
+      </div>
     </div>
   )
 }

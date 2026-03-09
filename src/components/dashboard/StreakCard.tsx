@@ -41,20 +41,22 @@ export default function StreakCard() {
         {/* Left: big number */}
         <div className="flex items-end gap-3">
           <div
-            className="font-display leading-none"
             style={{
               fontSize: '7rem',
               fontWeight: 700,
               color: current > 0 ? 'var(--accent)' : 'var(--text-3)',
               fontVariantNumeric: 'tabular-nums',
               lineHeight: 0.85,
+              fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
             }}
           >
             {current}
           </div>
           <div style={{ paddingBottom: '0.5rem' }}>
             <div style={{ color: 'var(--text-2)', fontSize: '1rem', fontWeight: 500 }}>days</div>
-            <div style={{ fontSize: '1.5rem', lineHeight: 1 }}>🔥</div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--accent)" style={{ marginTop: '0.2rem' }}>
+              <path d="M12 2C9 7 6 9.5 6 13a6 6 0 0012 0c0-2.5-1-4.5-2-6-1 2-2 3-4 3 1-2 1-5 0-8z"/>
+            </svg>
           </div>
         </div>
 

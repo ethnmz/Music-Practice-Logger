@@ -16,7 +16,9 @@ export default function RecentSessions() {
         className="rounded-2xl p-8 text-center"
         style={{ background: 'var(--surface)', border: '1px solid var(--border)', boxShadow: 'var(--shadow-card)' }}
       >
-        <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>🎵</div>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" strokeWidth="1.5" strokeLinecap="round" style={{ margin: '0 auto 0.75rem' }}>
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
         <p style={{ color: 'var(--text-2)', fontSize: '0.9rem' }}>No sessions yet.</p>
         <Link
           to="/log"
@@ -40,7 +42,7 @@ export default function RecentSessions() {
       }}
     >
       <div className="flex justify-between items-center px-6 py-4" style={{ borderBottom: '1px solid var(--border)' }}>
-        <span className="font-display" style={{ fontWeight: 600, color: 'var(--text)', fontSize: '1rem' }}>
+        <span style={{ fontWeight: 600, color: 'var(--text)', fontSize: '1rem', fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
           Recent Sessions
         </span>
         <Link

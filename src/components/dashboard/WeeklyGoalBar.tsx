@@ -52,9 +52,11 @@ export default function WeeklyGoalBar() {
             height: '100%',
             width: `${pct}%`,
             borderRadius: '999px',
-            backgroundColor: 'var(--accent)',
+            background: 'linear-gradient(90deg, var(--accent) 0%, var(--accent-dark) 100%)',
             transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
             boxShadow: pct > 0 ? '0 0 8px var(--accent-glow)' : 'none',
+            ['--bar-target' as string]: `${pct}%`,
+            animation: 'barFill 0.9s cubic-bezier(0.16, 1, 0.3, 1) both',
           }}
         />
       </div>

@@ -8,7 +8,7 @@ export default function History() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-8">
       <div className="mb-8">
-        <h1 className="font-display" style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1.1 }}>
+        <h1 style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1.1, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
           History
         </h1>
         <p style={{ color: 'var(--text-3)', fontSize: '0.85rem', marginTop: '0.25rem' }}>

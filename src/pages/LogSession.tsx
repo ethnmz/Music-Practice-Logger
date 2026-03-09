@@ -47,8 +47,8 @@ export default function LogSession() {
   return (
     <div className="max-w-2xl mx-auto px-6 py-8">
       <h1
-        className="font-display mb-8"
-        style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1.1 }}
+        className="mb-8"
+        style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1.1, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
       >
         {existing ? 'Edit Session' : 'Log Session'}
       </h1>

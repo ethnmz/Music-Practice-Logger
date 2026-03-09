@@ -44,8 +44,7 @@ export default function SessionDrawer({ session, onClose }: Props) {
         <div className="flex justify-between items-start mb-5">
           <div>
             <h2
-              className="font-display"
-              style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text)' }}
+              style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text)', fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
             >
               {format(parseISO(session.date), 'MMMM d, yyyy')}
             </h2>

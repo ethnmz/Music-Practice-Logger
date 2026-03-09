@@ -66,26 +66,8 @@ export default function Sidebar() {
     >
       {/* Logo area */}
       <div className="px-5 pt-7 pb-6">
-        <div className="flex items-center gap-2.5 mb-3">
-          <div
-            style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '10px',
-              backgroundColor: 'var(--accent-dim)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" style={{ color: 'var(--accent)' }}>
-              <path d="M9 18V5l12-2v13"/>
-              <circle cx="6" cy="18" r="3"/>
-              <circle cx="18" cy="16" r="3"/>
-            </svg>
-          </div>
-          <h1 className="font-display text-lg font-semibold" style={{ color: 'var(--text)' }}>
+        <div className="mb-3">
+          <h1 style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-3)', letterSpacing: '0.1em', textTransform: 'uppercase', fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
             MusicLog
           </h1>
         </div>
