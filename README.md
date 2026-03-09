@@ -16,7 +16,6 @@ To check if you already have it, open a terminal and run:
 node --version
 ```
 
-If you see a version number like `v18.x.x` or higher, you are good to go.
 
 ---
 
