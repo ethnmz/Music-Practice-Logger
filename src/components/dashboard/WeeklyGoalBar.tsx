@@ -12,18 +12,54 @@ export default function WeeklyGoalBar() {
   const goalHrs = settings.weeklyGoalHours
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
-      <div className="flex justify-between items-center mb-3">
-        <span className="font-semibold text-gray-900 dark:text-white">Weekly Goal</span>
-        <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{hrs} / {goalHrs} hrs</span>
-      </div>
-      <div className="h-3 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+    <div className="rounded-2xl p-6" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
+      <div className="flex justify-between items-start mb-5">
+        <div>
+          <div className="section-label">Weekly Goal</div>
+          <div
+            className="font-display"
+            style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1 }}
+          >
+            {hrs}
+            <span style={{ fontSize: '1rem', fontWeight: 400, color: 'var(--text-2)', marginLeft: '0.3rem' }}>
+              / {goalHrs} hrs
+            </span>
+          </div>
+        </div>
         <div
-          className="h-full rounded-full transition-all duration-500"
-          style={{ width: `${pct}%`, backgroundColor: 'var(--accent)' }}
+          style={{
+            fontSize: '0.8rem',
+            fontWeight: 600,
+            color: pct >= 100 ? 'var(--accent)' : 'var(--text-3)',
+            background: pct >= 100 ? 'var(--accent-dim)' : 'var(--surface-2)',
+            padding: '0.25rem 0.6rem',
+            borderRadius: '999px',
+          }}
+        >
+          {pct}%
+        </div>
+      </div>
+
+      {/* Track */}
+      <div
+        style={{
+          height: '6px',
+          borderRadius: '999px',
+          background: 'var(--surface-2)',
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          style={{
+            height: '100%',
+            width: `${pct}%`,
+            borderRadius: '999px',
+            backgroundColor: 'var(--accent)',
+            transition: 'width 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+            boxShadow: pct > 0 ? '0 0 8px var(--accent-glow)' : 'none',
+          }}
         />
       </div>
-      <div className="mt-2 text-sm text-gray-500 dark:text-gray-400">{pct}% complete</div>
     </div>
   )
 }

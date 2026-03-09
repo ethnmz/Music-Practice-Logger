@@ -7,6 +7,14 @@ import PieceSelector from '../components/log/PieceSelector'
 import EnergyRating from '../components/log/EnergyRating'
 import type { EnergyRating as ERating } from '../types'
 
+function FieldLabel({ children }: { children: React.ReactNode }) {
+  return <div className="section-label">{children}</div>
+}
+
+function Divider() {
+  return <div style={{ height: '1px', backgroundColor: 'var(--border)', margin: '0.25rem 0' }} />
+}
+
 export default function LogSession() {
   const navigate = useNavigate()
   const { id } = useParams()
@@ -33,66 +41,101 @@ export default function LogSession() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto p-6">
-      <h1 className="font-display text-3xl font-bold text-gray-900 dark:text-white mb-8">
+    <div className="max-w-2xl mx-auto px-6 py-8">
+      <h1
+        className="font-display mb-8"
+        style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1.1 }}
+      >
         {existing ? 'Edit Session' : 'Log Session'}
       </h1>
+
       <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+
+        {/* Timer */}
         {!existing && (
           <section>
-            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Timer</label>
+            <FieldLabel>Timer</FieldLabel>
             <TimerWidget onDurationChange={setDuration} />
           </section>
         )}
+
+        <Divider />
+
+        {/* Duration + Date */}
         <section className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Duration (minutes)</label>
+            <FieldLabel>Duration (min)</FieldLabel>
             <input
               type="number"
               min={1}
               value={duration}
               onChange={e => setDuration(Number(e.target.value))}
               required
-              className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Date</label>
+            <FieldLabel>Date</FieldLabel>
             <input
               type="date"
               value={date}
               onChange={e => setDate(e.target.value)}
               required
-              className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
             />
           </div>
         </section>
+
+        <Divider />
+
+        {/* Energy */}
         <section>
-          <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Focus Tags</label>
-          <TagSelector selected={tags} onChange={setTags} />
-        </section>
-        <section>
-          <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Pieces Worked On</label>
-          <PieceSelector selected={pieces} onChange={setPieces} />
-        </section>
-        <section>
-          <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Energy / Mood</label>
+          <FieldLabel>Energy / Mood</FieldLabel>
           <EnergyRating value={energy} onChange={v => setEnergy(v as ERating)} />
         </section>
+
+        <Divider />
+
+        {/* Tags */}
         <section>
-          <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Notes</label>
+          <FieldLabel>Focus Tags</FieldLabel>
+          <TagSelector selected={tags} onChange={setTags} />
+        </section>
+
+        <Divider />
+
+        {/* Pieces */}
+        <section>
+          <FieldLabel>Pieces Worked On</FieldLabel>
+          <PieceSelector selected={pieces} onChange={setPieces} />
+        </section>
+
+        <Divider />
+
+        {/* Notes */}
+        <section>
+          <FieldLabel>Notes</FieldLabel>
           <textarea
             value={notes}
             onChange={e => setNotes(e.target.value)}
             rows={4}
             placeholder="What did you work on? Any breakthroughs or struggles?"
-            className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white resize-none"
+            style={{ resize: 'none' }}
           />
         </section>
+
+        {/* Submit */}
         <button
           type="submit"
-          className="py-3 rounded-xl font-semibold text-white text-lg transition-opacity hover:opacity-90"
-          style={{ backgroundColor: 'var(--accent)' }}
+          className="w-full font-medium transition-opacity hover:opacity-85"
+          style={{
+            backgroundColor: 'var(--accent)',
+            color: '#fff',
+            padding: '0.85rem',
+            borderRadius: '12px',
+            fontSize: '0.95rem',
+            fontWeight: 600,
+            boxShadow: '0 4px 16px var(--accent-glow)',
+            border: 'none',
+          }}
         >
           {existing ? 'Save Changes' : 'Save Session'}
         </button>

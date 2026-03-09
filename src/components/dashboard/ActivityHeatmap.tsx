@@ -11,19 +11,19 @@ export default function ActivityHeatmap() {
   const startDate = subYears(endDate, 1)
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
-      <h2 className="font-semibold text-gray-900 dark:text-white mb-4">Practice Activity</h2>
+    <div className="rounded-2xl p-6" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
+      <div className="section-label">Practice Activity</div>
       <div className="overflow-x-auto">
         <CalendarHeatmap
           startDate={startDate}
           endDate={endDate}
           values={data}
           classForValue={(value) => {
-            if (!value || value.count === 0) return 'fill-gray-100 dark:fill-gray-700'
-            if (value.count < 30) return 'fill-purple-200'
-            if (value.count < 60) return 'fill-purple-400'
-            if (value.count < 120) return 'fill-purple-600'
-            return 'fill-purple-800'
+            if (!value || value.count === 0) return 'color-empty'
+            if (value.count < 30) return 'color-1'
+            if (value.count < 60) return 'color-2'
+            if (value.count < 120) return 'color-3'
+            return 'color-4'
           }}
           tooltipDataAttrs={(value: { date: string; count: number } | null) => {
             if (!value?.date) return { 'data-tooltip': 'No practice' }

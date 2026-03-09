@@ -36,9 +36,9 @@ export default function KanbanBoard() {
             return (
               <div key={col.id} className="flex-shrink-0 w-64">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-semibold text-gray-700 dark:text-gray-300 text-sm uppercase tracking-wider">
+                  <h3 className="font-semibold text-sm uppercase tracking-wider" style={{ color: 'var(--text-2)' }}>
                     {col.label}
-                    <span className="ml-2 text-gray-400 font-normal">({colPieces.length})</span>
+                    <span className="ml-2 font-normal" style={{ color: 'var(--text-3)' }}>({colPieces.length})</span>
                   </h3>
                 </div>
                 <Droppable droppableId={col.id}>
@@ -46,7 +46,8 @@ export default function KanbanBoard() {
                     <div
                       ref={provided.innerRef}
                       {...provided.droppableProps}
-                      className={`min-h-32 rounded-xl p-2 transition-colors ${snapshot.isDraggingOver ? 'bg-purple-50 dark:bg-purple-900/20' : 'bg-gray-100 dark:bg-gray-800/50'}`}
+                      className="min-h-32 rounded-xl p-2 transition-colors"
+                      style={{ background: snapshot.isDraggingOver ? 'color-mix(in srgb, var(--accent) 10%, transparent)' : 'var(--surface-2)' }}
                     >
                       {colPieces.map((piece, index) => (
                         <Draggable key={piece.id} draggableId={piece.id} index={index}>

@@ -9,7 +9,11 @@ export default function PieceSelector({ selected, onChange }: PieceSelectorProps
   const { pieces } = usePieceStore()
 
   if (pieces.length === 0) {
-    return <p className="text-sm text-gray-400 italic">No pieces in repertoire yet.</p>
+    return (
+      <p style={{ color: 'var(--text-3)', fontSize: '0.85rem', fontStyle: 'italic' }}>
+        No pieces in repertoire yet.
+      </p>
+    )
   }
 
   const toggle = (id: string) => {
@@ -25,12 +29,17 @@ export default function PieceSelector({ selected, onChange }: PieceSelectorProps
             key={piece.id}
             type="button"
             onClick={() => toggle(piece.id)}
-            className={`px-3 py-1 rounded-full text-sm font-medium border-2 transition-all ${
-              active
-                ? 'text-white border-transparent'
-                : 'text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:border-gray-400'
-            }`}
-            style={active ? { backgroundColor: 'var(--accent)' } : {}}
+            className="text-sm font-medium transition-all"
+            style={{
+              padding: '0.35rem 0.85rem',
+              borderRadius: '999px',
+              fontSize: '0.82rem',
+              color: active ? '#fff' : 'var(--text-2)',
+              backgroundColor: active ? 'var(--accent)' : 'var(--surface-2)',
+              border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`,
+              boxShadow: active ? '0 0 8px var(--accent-glow)' : 'none',
+              transform: active ? 'scale(1.04)' : 'scale(1)',
+            }}
           >
             {piece.title}
           </button>

@@ -1,11 +1,19 @@
 interface Props { label: string; value: string; sub?: string; emoji?: string }
+
 export default function StatCard({ label, value, sub, emoji }: Props) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 flex flex-col">
-      {emoji && <span className="text-2xl mb-2">{emoji}</span>}
-      <div className="font-display text-3xl font-bold text-gray-900 dark:text-white">{value}</div>
-      <div className="text-sm font-medium text-gray-500 dark:text-gray-400 mt-1">{label}</div>
-      {sub && <div className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{sub}</div>}
+    <div className="rounded-2xl p-5" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
+      {emoji && <span style={{ fontSize: '1.3rem', display: 'block', marginBottom: '0.75rem' }}>{emoji}</span>}
+      <div
+        className="font-display"
+        style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}
+      >
+        {value}
+      </div>
+      <div style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.07em', textTransform: 'uppercase', color: 'var(--text-3)', marginTop: '0.5rem' }}>
+        {label}
+      </div>
+      {sub && <div style={{ fontSize: '0.75rem', color: 'var(--text-3)', marginTop: '0.2rem' }}>{sub}</div>}
     </div>
   )
 }

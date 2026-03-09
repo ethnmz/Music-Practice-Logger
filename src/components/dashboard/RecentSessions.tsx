@@ -3,6 +3,8 @@ import { useSessionStore } from '../../stores/sessionStore'
 import { useTagStore } from '../../stores/tagStore'
 import { format, parseISO } from 'date-fns'
 
+const ENERGY_LABEL = ['', '😴', '😐', '🙂', '😊', '🔥']
+
 export default function RecentSessions() {
   const { sessions } = useSessionStore()
   const { tags } = useTagStore()
@@ -10,32 +12,83 @@ export default function RecentSessions() {
 
   if (recent.length === 0) {
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 text-center text-gray-400">
-        No sessions yet. <Link to="/log" className="underline" style={{ color: 'var(--accent)' }}>Log your first one!</Link>
+      <div
+        className="rounded-2xl p-8 text-center"
+        style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+      >
+        <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>🎵</div>
+        <p style={{ color: 'var(--text-2)', fontSize: '0.9rem' }}>No sessions yet.</p>
+        <Link
+          to="/log"
+          className="inline-block mt-3 text-sm font-medium"
+          style={{ color: 'var(--accent)' }}
+        >
+          Log your first session →
+        </Link>
       </div>
     )
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="font-semibold text-gray-900 dark:text-white">Recent Sessions</h2>
-        <Link to="/history" className="text-sm" style={{ color: 'var(--accent)' }}>See all</Link>
+    <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
+      <div className="flex justify-between items-center px-6 py-4" style={{ borderBottom: '1px solid var(--border)' }}>
+        <span style={{ fontWeight: 600, color: 'var(--text)', fontSize: '0.9rem' }}>Recent Sessions</span>
+        <Link
+          to="/history"
+          style={{ color: 'var(--accent)', fontSize: '0.8rem', fontWeight: 500 }}
+        >
+          See all →
+        </Link>
       </div>
-      <div className="flex flex-col gap-3">
-        {recent.map(s => {
+
+      <div>
+        {recent.map((s, i) => {
           const sessionTags = tags.filter(t => s.focusTags.includes(t.id))
           return (
-            <Link key={s.id} to={`/log/${s.id}`} className="flex items-start justify-between hover:bg-gray-50 dark:hover:bg-gray-750 rounded-lg p-2 -mx-2 transition-colors">
-              <div>
-                <div className="text-sm font-medium text-gray-900 dark:text-white">{format(parseISO(s.date), 'MMM d, yyyy')}</div>
-                <div className="flex flex-wrap gap-1 mt-1">
-                  {sessionTags.map(t => (
-                    <span key={t.id} className="text-xs px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: t.color }}>{t.label}</span>
-                  ))}
+            <Link
+              key={s.id}
+              to={`/log/${s.id}`}
+              className="flex items-center justify-between px-6 py-4 transition-colors"
+              style={{
+                borderBottom: i < recent.length - 1 ? '1px solid var(--border)' : 'none',
+              }}
+              onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'var(--surface-2)')}
+              onMouseLeave={e => (e.currentTarget.style.backgroundColor = '')}
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span style={{ fontSize: '0.85rem', fontWeight: 500, color: 'var(--text)' }}>
+                    {format(parseISO(s.date), 'MMM d, yyyy')}
+                  </span>
+                  {s.energyRating && (
+                    <span style={{ fontSize: '0.85rem' }}>{ENERGY_LABEL[s.energyRating]}</span>
+                  )}
                 </div>
+                {sessionTags.length > 0 && (
+                  <div className="flex flex-wrap gap-1 mt-1.5">
+                    {sessionTags.map(t => (
+                      <span
+                        key={t.id}
+                        style={{
+                          fontSize: '0.68rem',
+                          fontWeight: 600,
+                          letterSpacing: '0.04em',
+                          padding: '0.15rem 0.5rem',
+                          borderRadius: '999px',
+                          color: t.color,
+                          backgroundColor: t.color + '1a',
+                          textTransform: 'uppercase',
+                        }}
+                      >
+                        {t.label}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
-              <span className="text-sm font-semibold text-gray-500 dark:text-gray-400 ml-4 shrink-0">{s.durationMinutes} min</span>
+              <div style={{ color: 'var(--text-2)', fontSize: '0.85rem', fontWeight: 600, fontVariantNumeric: 'tabular-nums', marginLeft: '1rem', flexShrink: 0 }}>
+                {s.durationMinutes} min
+              </div>
             </Link>
           )
         })}

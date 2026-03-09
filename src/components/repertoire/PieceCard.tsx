@@ -18,19 +18,19 @@ export default function PieceCard({ piece, onEdit, onDelete }: Props) {
   const lastSession = pieceSessions.sort((a, b) => b.date.localeCompare(a.date))[0]
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow">
+    <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1rem', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }} className="hover:shadow-md transition-shadow">
       <div className="flex justify-between items-start mb-2">
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-gray-900 dark:text-white text-sm truncate">{piece.title}</h3>
-          {piece.composer && <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{piece.composer}</p>}
+          <h3 className="font-semibold text-sm truncate" style={{ color: 'var(--text)' }}>{piece.title}</h3>
+          {piece.composer && <p className="text-xs truncate" style={{ color: 'var(--text-2)' }}>{piece.composer}</p>}
         </div>
         <div className="flex gap-1 ml-2">
-          <button onClick={onEdit} className="text-xs text-gray-400 hover:text-gray-600 p-1" title="Edit">✏️</button>
-          <button onClick={onDelete} className="text-xs text-gray-400 hover:text-red-500 p-1" title="Delete">🗑️</button>
+          <button onClick={onEdit} className="text-xs p-1" style={{ color: 'var(--text-3)' }} title="Edit">✏️</button>
+          <button onClick={onDelete} className="text-xs p-1 hover:text-red-500" style={{ color: 'var(--text-3)' }} title="Delete">🗑️</button>
         </div>
       </div>
       {totalMinutes > 0 && (
-        <p className="text-xs text-gray-400 dark:text-gray-500">
+        <p className="text-xs" style={{ color: 'var(--text-3)' }}>
           {(totalMinutes / 60).toFixed(1)} hrs total
           {lastSession && ` · last ${format(parseISO(lastSession.date), 'MMM d')}`}
         </p>

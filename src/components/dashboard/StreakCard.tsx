@@ -10,15 +10,56 @@ export default function StreakCard() {
 
   return (
     <div
-      className="rounded-2xl p-6 text-white"
-      style={{ background: `linear-gradient(135deg, var(--accent), var(--accent-dark, #5b21b6))` }}
+      className="relative rounded-2xl p-6 overflow-hidden"
+      style={{
+        background: 'var(--surface)',
+        border: '1px solid var(--border)',
+      }}
     >
-      <div className="flex items-center gap-2 mb-1">
-        <span className="text-3xl">🔥</span>
-        <span className="text-lg font-semibold opacity-90">Current Streak</span>
+      {/* Ambient glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at 20% 50%, var(--accent-glow) 0%, transparent 65%)',
+        }}
+      />
+
+      <div className="relative">
+        <div className="flex items-center gap-2 mb-4">
+          <span style={{ color: 'var(--accent)', fontSize: '1.1rem' }}>🔥</span>
+          <span className="section-label" style={{ marginBottom: 0 }}>Current Streak</span>
+        </div>
+
+        <div
+          className="font-display leading-none mb-2"
+          style={{
+            fontSize: 'clamp(4rem, 8vw, 5.5rem)',
+            fontWeight: 700,
+            color: current > 0 ? 'var(--accent)' : 'var(--text-3)',
+            fontVariantNumeric: 'tabular-nums',
+          }}
+        >
+          {current}
+        </div>
+
+        <div style={{ color: 'var(--text-2)', fontSize: '0.85rem' }}>
+          {current === 1 ? 'day in a row' : 'days in a row'}
+        </div>
+
+        {longest > 0 && (
+          <div
+            className="mt-4 pt-4 flex items-center gap-2"
+            style={{ borderTop: '1px solid var(--border)' }}
+          >
+            <span style={{ color: 'var(--text-3)', fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}>
+              Best
+            </span>
+            <span style={{ color: 'var(--text-2)', fontSize: '0.85rem', fontWeight: 500 }}>
+              {longest} days
+            </span>
+          </div>
+        )}
       </div>
-      <div className="font-display text-6xl font-bold mb-1">{current}</div>
-      <div className="text-sm opacity-80">days {longest > 0 && `• Best: ${longest}`}</div>
     </div>
   )
 }

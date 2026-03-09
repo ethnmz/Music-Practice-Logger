@@ -54,7 +54,7 @@ export interface AppSettings {
 export const DEFAULT_SETTINGS: AppSettings = {
   displayName: 'My Practice Log',
   instrumentName: 'Instrument',
-  accentColor: '#7c3aed',
+  accentColor: '#c8943a',
   theme: 'system',
   dailyMinimumMinutes: 1,
   weeklyGoalHours: 10,
@@ -62,7 +62,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   semesterEndDate: null,
   semesterGoalHours: null,
   fontSize: 'md',
-  avatarColor: '#7c3aed',
+  avatarColor: '#c8943a',
 }
 
 export const DEFAULT_COLUMNS: RepertoireColumn[] = [

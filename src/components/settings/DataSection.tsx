@@ -11,23 +11,24 @@ export default function DataSection() {
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
-      <h2 className="font-semibold text-gray-900 dark:text-white mb-4">Data</h2>
+    <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.5rem' }}>
+      <h2 style={{ fontWeight: 600, color: 'var(--text)', marginBottom: '1rem' }}>Data</h2>
       <div className="flex flex-col gap-3">
         <button onClick={exportAllData} className="px-4 py-2 rounded-lg font-medium text-sm text-white w-fit" style={{ backgroundColor: 'var(--accent)' }}>
           Export Backup (JSON)
         </button>
         <div>
-          <button onClick={() => fileRef.current?.click()} className="px-4 py-2 rounded-lg font-medium text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 w-fit">
+          <button onClick={() => fileRef.current?.click()} className="px-4 py-2 rounded-lg font-medium text-sm w-fit" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-2)' }}>
             Import Backup
           </button>
           <input ref={fileRef} type="file" accept=".json" className="hidden" onChange={handleImport} />
         </div>
-        <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-          <h3 className="text-sm font-semibold text-red-600 dark:text-red-400 mb-2">Danger Zone</h3>
+        <div className="mt-4 pt-4" style={{ borderTop: '1px solid var(--border)' }}>
+          <h3 className="text-sm font-semibold mb-2" style={{ color: '#dc2626' }}>Danger Zone</h3>
           <button
             onClick={() => { if (confirm('This will permanently delete ALL your data. Are you sure?')) clearAllData() }}
-            className="px-4 py-2 rounded-lg font-medium text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors"
+            className="px-4 py-2 rounded-lg font-medium text-sm transition-colors"
+            style={{ color: '#dc2626', backgroundColor: 'rgba(220,38,38,0.08)' }}
           >
             Clear All Data
           </button>

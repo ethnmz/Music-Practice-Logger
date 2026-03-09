@@ -21,10 +21,19 @@ export default function TagSelector({ selected, onChange }: TagSelectorProps) {
             key={tag.id}
             type="button"
             onClick={() => toggle(tag.id)}
-            className={`px-3 py-1 rounded-full text-sm font-medium border-2 transition-all ${
-              active ? 'text-white border-transparent' : 'text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-600 bg-transparent hover:border-gray-400'
-            }`}
-            style={active ? { backgroundColor: tag.color, borderColor: tag.color } : {}}
+            className="text-sm font-medium transition-all"
+            style={{
+              padding: '0.35rem 0.85rem',
+              borderRadius: '999px',
+              fontWeight: 600,
+              fontSize: '0.75rem',
+              letterSpacing: '0.04em',
+              textTransform: 'uppercase',
+              color: active ? tag.color : 'var(--text-2)',
+              backgroundColor: active ? tag.color + '1a' : 'var(--surface-2)',
+              border: `1px solid ${active ? tag.color + '55' : 'var(--border)'}`,
+              transform: active ? 'scale(1.04)' : 'scale(1)',
+            }}
           >
             {tag.label}
           </button>

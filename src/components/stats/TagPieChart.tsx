@@ -11,14 +11,14 @@ export default function TagPieChart() {
   if (data.length === 0) return null
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
-      <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Focus Breakdown</h3>
+    <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.5rem' }}>
+      <h3 style={{ fontWeight: 600, color: 'var(--text)', marginBottom: '1rem', fontSize: '0.85rem', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Focus Breakdown</h3>
       <ResponsiveContainer width="100%" height={200}>
         <PieChart>
           <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={50} outerRadius={80}>
             {data.map((entry, i) => <Cell key={i} fill={entry.color} />)}
           </Pie>
-          <Tooltip formatter={(v: number) => [`${v} min`]} />
+          <Tooltip formatter={(v: number) => [`${v} min`]} contentStyle={{ backgroundColor: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: '8px', color: 'var(--text)', fontSize: '0.8rem' }} />
           <Legend />
         </PieChart>
       </ResponsiveContainer>

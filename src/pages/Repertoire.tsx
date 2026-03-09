@@ -6,8 +6,8 @@ export default function Repertoire() {
   return (
     <div className="p-6">
       <div className="mb-8">
-        <h1 className="font-display text-3xl font-bold text-gray-900 dark:text-white">Repertoire</h1>
-        <p className="text-gray-500 dark:text-gray-400">{pieces.length} pieces</p>
+        <h1 className="font-display text-3xl font-bold" style={{ color: 'var(--text)' }}>Repertoire</h1>
+        <p style={{ color: 'var(--text-2)' }}>{pieces.length} pieces</p>
       </div>
       <KanbanBoard />
     </div>

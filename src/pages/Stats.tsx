@@ -17,12 +17,14 @@ export default function Stats() {
   const longestStreak = calculateLongestStreak(sessions, settings.dailyMinimumMinutes)
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <h1 className="font-display text-3xl font-bold text-gray-900 dark:text-white mb-8">Stats</h1>
+    <div className="max-w-4xl mx-auto px-6 py-8">
+      <h1 className="font-display mb-8" style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1.1 }}>
+        Stats
+      </h1>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <StatCard emoji="⏱️" label="Total Hours" value={totalHours} />
         <StatCard emoji="📝" label="Sessions" value={String(sessions.length)} />
-        <StatCard emoji="🔥" label="Current Streak" value={`${currentStreak}d`} />
+        <StatCard emoji="🔥" label="Streak" value={`${currentStreak}d`} />
         <StatCard emoji="🏆" label="Best Streak" value={`${longestStreak}d`} />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
